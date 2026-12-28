@@ -9,13 +9,13 @@ Ported from [kilobyt1/moe-clock-plasmoid](https://github.com/kilobyt1/moe-clock-
 ## Screenshots
 
 ### Desktop Widget
-![Moe Clock Desktop Preview](screenshots/clock-preview.png)
+<img src="screenshots/clock-preview.webp" alt="Moe Clock Desktop Preview" width="680" />
 
 ### Widget Settings
-![Moe Clock Settings](screenshots/settings-widget.png)
+<img src="screenshots/settings-widget.webp" alt="Moe Clock Settings" width="450" />
 
 ### Theme Selector (60 Themes)
-![Moe Clock Theme Selector](screenshots/settings-themes.png)
+<img src="screenshots/settings-themes.webp" alt="Moe Clock Theme Selector" width="450" />
 
 ---
 
@@ -69,7 +69,7 @@ moe-clock-noctalia/
    noctalia plugins lint ~/.local/share/noctalia/plugins/moe-clock
    ```
 
-3. Enable the plugin in **Settings → Plugins** (or via `noctalia msg plugins enable josue/moe-clock`), then place it on your desktop with:
+3. Enable the plugin in **Settings → Plugins** (or via `noctalia msg plugins enable ijosuec/moe-clock`), then place it on your desktop with:
 
    ```bash
    noctalia msg desktop-widgets-toggle-edit

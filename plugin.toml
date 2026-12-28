@@ -1,8 +1,8 @@
-id = "josue/moe-clock"
+id = "ijosuec/moe-clock"
 name = "Moe Clock"
 version = "1.0.0"
 plugin_api = 43
-author = "josue"
+author = "ijosuec"
 license = "MIT"
 dependencies = []
 icon = "clock"
