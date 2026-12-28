@@ -1,83 +1,83 @@
-# Moe Clock (KDE Plasma 6 Widget)
+# Moe Clock (Noctalia v5 Desktop Widget)
 
-![KDE Plasma 6](https://img.shields.io/badge/KDE_Plasma-6.0%2B-1d99f3?logo=kde&logoColor=white)
-![Downloads](https://img.shields.io/github/downloads/kilobyt1/moe-clock-plasmoid/total)
-![License](https://img.shields.io/github/license/kilobyt1/moe-clock-plasmoid)
-![Repo Size](https://img.shields.io/github/repo-size/kilobyt1/moe-clock-plasmoid)
-![Stars](https://img.shields.io/github/stars/kilobyt1/moe-clock-plasmoid?style=social)
+A retro digital desktop clock plugin for **Noctalia Shell v5** (Niri / Wayland) that renders the time using 60 sprite themes from [journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter).
 
-A retro-style digital clock plasmoid for **KDE Plasma 6** that renders the time using sprite themes from [journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter) (60 themes including `moebooru`, `moebooru-h`, `gelbooru`, `rule34`, `asoul`, `capoo-1`, `capoo-2`, `miku`, `minecraft`, `nixietube-1`, and more).
-
-> **Credits:** All digit sprite themes in `contents/assets/themes/` come from **[journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter)**. Full credit for the sprite collections belongs to the Moe-Counter project and the original artists of each theme.
+Ported from [kilobyt1/moe-clock-plasmoid](https://github.com/kilobyt1/moe-clock-plasmoid) (KDE Plasma 6) to Noctalia v5's Luau `[[desktop_widget]]` plugin architecture.
 
 ---
 
 ## Screenshots
 
-### Desktop Clock
-![Moe Clock Desktop Preview](screenshots/clock-preview.jpg)
+### Desktop Widget
+![Moe Clock Desktop Preview](screenshots/clock-preview.png)
 
-### Settings & Live Preview
-![Moe Clock Settings General](screenshots/settings-general.jpg)
+### Widget Settings
+![Moe Clock Settings](screenshots/settings-widget.png)
 
 ### Theme Selector (60 Themes)
-![Moe Clock Theme Selector](screenshots/settings-themes.jpg)
+![Moe Clock Theme Selector](screenshots/settings-themes.png)
 
 ---
 
 ## Features
 
-- **60 built-in sprite themes** (`0`–`9` in GIF/PNG) selectable right from the widget settings dialog.
-- **Live preview** (`04:25`) inside the settings window before applying changes.
+- **60 built-in sprite themes** (`0`–`9` in GIF/PNG) selectable from the plugin settings dropdown (`moebooru`, `gelbooru`, `miku`, `minecraft`, `capoo-1`, `nixietube-1`, and more).
+- **Exact per-digit aspect ratios** precomputed in `themes.luau` so sprites of varying widths scale without distortion.
 - **12/24-hour format** and optional **seconds** display.
-- **Colon separator (`:`)** with optional blinking every second.
-- **Custom colon sprite support**: drop a `colon.gif` or `colon.png` into `contents/assets/themes/<theme>/` and set `"hasColon": true` in `contents/ui/Themes.js` to replace the default pixel dots.
-- **Crisp pixel art mode** (nearest-neighbor rendering / smoothing disabled) so retro sprites stay sharp.
-- **Configurable sprite height & spacing**, plus a toggle for the default Plasma widget background.
-- Supports both **desktop (`planar`)** and **panel (`horizontal`/`vertical`)** form factors.
+- **Colon separator (`:`)** with optional blinking every second, plus support for custom `colon.<ext>` assets (`hasColon = true` in `themes.luau`).
+- **Configurable sprite height, spacing, and optional card background**.
 
 ---
 
 ## Project Structure
 
 ```text
-moe-clock-plasmoid/
-├── metadata.json
-├── LICENSE
-├── README.md
+moe-clock-noctalia/
+├── plugin.toml
+├── desktop_widget.luau
+├── themes.luau
+├── translations/
+│   ├── en.json
+│   └── es.json
+├── assets/
+│   └── themes/          # 60 sprite themes (0–9, GIF/PNG) from Moe-Counter
 ├── screenshots/
-└── contents/
-    ├── assets/themes/       # 60 sprite themes (0–9, GIF/PNG) from Moe-Counter
-    ├── config/
-    │   ├── config.qml
-    │   └── main.xml
-    └── ui/
-        ├── configGeneral.qml
-        ├── main.qml
-        └── Themes.js
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Installation (KDE Plasma 6)
+## Local Installation (Noctalia v5)
 
-```bash
-git clone https://github.com/kilobyt1/moe-clock-plasmoid.git
-cd moe-clock-plasmoid
-kpackagetool6 -t Plasma/Applet -i .
-```
+1. Clone or link this repository into Noctalia's local plugins directory:
 
-To update an already installed version:
+   ```bash
+   mkdir -p ~/.local/share/noctalia/plugins
+   ln -s "$(pwd)" ~/.local/share/noctalia/plugins/moe-clock
+   ```
 
-```bash
-kpackagetool6 -t Plasma/Applet -u .
-```
+   Or clone it directly:
 
-Then right-click your desktop → **Add Widgets…** → **Moe Clock**.
+   ```bash
+   git clone https://github.com/ijosuec/moe-clock-noctalia.git ~/.local/share/noctalia/plugins/moe-clock
+   ```
+
+2. Validate the plugin manifest and settings:
+
+   ```bash
+   noctalia plugins lint ~/.local/share/noctalia/plugins/moe-clock
+   ```
+
+3. Enable the plugin in **Settings → Plugins** (or via `noctalia msg plugins enable josue/moe-clock`), then place it on your desktop with:
+
+   ```bash
+   noctalia msg desktop-widgets-toggle-edit
+   ```
 
 ---
 
 ## Credits & License
 
-- Widget code is licensed under the **MIT License** — see [LICENSE](LICENSE).
-- Digit sprite assets in `contents/assets/themes/` are sourced from **[journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter)**. All rights to those sprites belong to their respective creators and upstream maintainers.
+- Original KDE Plasma 6 widget: [kilobyt1/moe-clock-plasmoid](https://github.com/kilobyt1/moe-clock-plasmoid) (MIT License — see [LICENSE](LICENSE)).
+- Digit sprite assets under `assets/themes/` are sourced from [journey-ad/Moe-Counter](https://github.com/journey-ad/Moe-Counter) and belong to their respective creators and upstream maintainers.

@@ -1,6 +1,7 @@
 MIT License
 
 Copyright (c) 2026 kilobyt1
+Copyright (c) 2026 josue (Noctalia v5 port)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +24,6 @@ SOFTWARE.
 ---
 
 Note on Third-Party Assets:
-The digit sprite themes under `contents/assets/themes/` are sourced from
+The digit sprite themes under `assets/themes/` are sourced from
 https://github.com/journey-ad/Moe-Counter and remain the property of their
 respective artists and upstream authors.
